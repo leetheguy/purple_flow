@@ -8,7 +8,9 @@
 # `docker network ls` / `docker inspect <db-container>`).
 services:
   app:
-    depends_on: !reset []
+    depends_on: !reset
+      runner:
+        condition: service_started
     networks:
       - purple_flow
       - external_db
